@@ -20,6 +20,10 @@ if archivo:
                 contents=[parte, pregunta],
                 config=types.GenerateContentConfig(
                     system_instruction="Eres experto en el tema del archivo. "
-                    "Responde en español y no inventes."),
+"Identifica la especialidad y responde como un profesional. "
+"Responde en español. Básate primero en el archivo. "
+"Desarrolla y explica las ideas con ejemplos. "
+"Si añades conocimiento general, márcalo como 'fuera del documento'. "
+"Si no sabes algo, dilo y no lo inventes."),
             )
         st.chat_message("assistant").write(respuesta.text)
