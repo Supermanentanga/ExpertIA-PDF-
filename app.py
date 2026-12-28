@@ -3,11 +3,13 @@ from pypdf import PdfReader
 
 st.markdown("""
 <style>
-[data-testid="stFileUploaderDropzone"] button {
-    font-size: 0;
+[data-testid="stFileUploaderDropzone"] button * {
+    display: none;
 }
 [data-testid="stFileUploaderDropzone"] button::after {
-    content: "Subir";
+    content: "⬆ Subir";
+}
+[data-testid="stFileUploaderDropzone"] button {
     font-size: 1rem;
 }
 [data-testid="stFileUploaderDropzoneInstructions"] {
