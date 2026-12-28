@@ -1,6 +1,21 @@
 import streamlit as st
 from pypdf import PdfReader
 
+st.markdown("""
+<style>
+[data-testid="stFileUploaderDropzone"] button {
+    font-size: 0;
+}
+[data-testid="stFileUploaderDropzone"] button::after {
+    content: "Subir";
+    font-size: 1rem;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] {
+    display: none;
+}
+</style>
+""", unsafe_allow_html=True)
+
 st.title("ExpertIA PDF")
 archivo = st.file_uploader("Sube tu PDF", type="pdf")
 
