@@ -3,6 +3,7 @@ from google import genai
 from google.genai import types
 
 st.title("ExpertIA PDF")
+rol = st.text_input("¿Cómo quieres que actúe?")
 archivo = st.file_uploader("Sube un PDF o una foto",
                            type=["pdf", "png", "jpg", "jpeg"])
 
@@ -24,6 +25,7 @@ if archivo:
 "Responde en español. Básate primero en el archivo. "
 "Desarrolla y explica las ideas con ejemplos. "
 "Si añades conocimiento general, márcalo como 'fuera del documento'. "
-"Si no sabes algo, dilo y no lo inventes."),
+"Si no sabes algo, dilo y no lo inventes. "
+f"Además, el usuario pide: {rol}"),
             )
         st.chat_message("assistant").write(respuesta.text)
