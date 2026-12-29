@@ -48,7 +48,7 @@ if envio:
                 historial.append(types.Content(role=quien, parts=partes))
             cliente = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
             r = cliente.models.generate_content(
-                model="gemini-flash-lite-latest",
+                model="gemini-3.5-flash-lite",
                 contents=historial,
                 config=types.GenerateContentConfig(
                     system_instruction="Eres experto en los archivos. "
