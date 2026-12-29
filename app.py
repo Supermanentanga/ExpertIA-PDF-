@@ -1,4 +1,4 @@
-
+import time
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -47,13 +47,21 @@ if envio:
                 quien = "user" if m["quien"] == "user" else "model"
                 historial.append(types.Content(role=quien, parts=partes))
             cliente = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-            r = cliente.models.generate_content(
-                model="gemini-3.5-flash-lite",
-                contents=historial,
-                config=types.GenerateContentConfig(
-                    system_instruction="Eres experto en los archivos. "
-                    f"Responde en español y no inventes. {rol}"),
-            )
+            config = types.GenerateContentConfig(
+                system_instruction="Eres experto en los archivos. "
+                f"Responde en español y no inventes. {rol}")
+            modelos = ["gemini-3.5-flash-lite",
+                       "gemini-3.8-flash",
+                       "gemini-3.1-flash-lite"]
+            for modelo in modelos:
+                try:
+                    r = cliente.models.generate_content(
+                        model=modelo, contents=historial, config=config)
+                    break
+                except Exception:
+                    if modelo == modelos[-1]:
+                        raise
+                    time.sleep(3)
         chat += [yo, {"quien": "assistant", "texto": r.text, "archivos": []}]
         st.rerun()
     except Exception as e:
